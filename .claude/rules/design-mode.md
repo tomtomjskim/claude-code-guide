@@ -8,6 +8,7 @@ globs: "**/*.tsx,**/*.jsx,**/*.vue,**/*.svelte,**/*.css,**/*.scss,**/*.html"
 - `DESIGN.md`가 있으면 색상, 타이포그래피, spacing, radius, component token을 우선 준수한다
 - `DESIGN.md`가 없고 UI 변경 범위가 크면 생성 또는 보강 필요성을 사용자에게 명시한다
 - `UX_CONCEPT.md`, `IA.md`, `UI_SPEC.md`가 있으면 경험/화면 계약은 해당 문서를 우선하고, `DESIGN.md`에는 재사용 가능한 시각 시스템만 반영한다
+- taste 등 외부 레시피의 도입은 [외부 레시피 연결](../../docs/31-design-strategy.md#외부-레시피와-공유-선택-규칙)을 따른다. 외부 스킬이 설치됐다는 사실만으로 모드를 전환하지 않는다
 
 ## 기존 프로젝트 UI 수정 시 (SYSTEMATIC 모드)
 - 프로젝트 디자인 시스템 CSS 변수 토큰만 사용한다

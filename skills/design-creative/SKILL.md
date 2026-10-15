@@ -27,6 +27,11 @@ description: 창의적 프론트엔드 디자인 — 공식 frontend-design 미�
 4. 차별점: 사용자가 기억할 한 가지는?
 
 ### Phase 2: 미학 방향 수립 (Creative)
+외부 레시피 연결은 원천 가이드의 `docs/31-design-strategy.md`에서 설명한다.
+설치 대상에 이 문서나 공유 스킬이 없어도 로컬 디자인 모드와 프로젝트 계약으로
+판단한다. 아래 미학 항목은 방향 후보이며 프로젝트의 브랜드·한국어 가독성·기능·접근성
+계약을 대체하지 않는다. 비교용 시안과 기존 구현 반영을 구분한다.
+
 공식 frontend-design 원칙 적용:
 - **톤 선택**: brutally minimal / maximalist / retro-futuristic / organic / luxury / playful / editorial / brutalist / art deco / soft-pastel / industrial 중 택 1
 - **타이포그래피**: 맥락에 맞는 개성 있는 폰트 페어링 (display + body)
@@ -74,7 +79,8 @@ Phase 2의 창의적 방향을 구조화된 토큰으로 전환:
 - [ ] 반응형 3개 뷰포트 (375px, 768px, 1280px) 고려되었는가
 
 ## AI Slop 회피 목록
-다음은 절대 사용하지 않는다:
+새 방향에서 피할 상투적 패턴이다. 기존 브랜드·프로젝트 토큰이 요구하는 폰트·색상·구조를
+이 목록만으로 제거하거나, 미감 조건을 맞추려고 필수 콘텐츠를 줄이지 않는다:
 - Inter, Roboto, Arial, system-ui를 유일한 폰트로
 - 흰 배경 위 보라색 그라디언트
 - 모든 프로젝트에 동일한 카드-그리드 레이아웃
