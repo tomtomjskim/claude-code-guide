@@ -125,3 +125,15 @@ bash ~/.claude/team/scripts/validate-system.sh
 - 프로젝트 특화 규칙은 repo 내부 agent에 둔다.
 - 전역 agent 이름과 프로젝트 agent 이름이 같아도 프로젝트 내부 agent가 우선해야 한다.
 - 기존 전역 agent를 공통 adapter로 교체할 때는 먼저 백업한다.
+
+## 디자인 지침의 실제 로드 검증
+
+역할 호출에는 작업 경로와 확인된 프로젝트 지침 경로를 전달한다. 규칙 파일만 배치한 상태에서 자동 탐색을 보장하지 않는다. 예: `작업 경로: <repo>. 먼저 <repo>/AGENTS.md와 <repo>/CLAUDE.md 중 존재가 확인된 파일을 읽고, 읽기 전용 UI 제안을 작성한다. 실제 읽은 자료와 미확인 항목을 구분한다.` 스킬명은 과제에 불필요하게 강제하지 않는다. 이 호출로 통과한 결과는 명시적 context handoff 검증이며 자동 탐색 성공과 구분한다.
+
+역할 실행에서도 작업 디렉터리의 `AGENTS.md`·`CLAUDE.md`·`DESIGN.md` 존재를 직접 확인한다. 카탈로그나 주입된 문맥에 없다는 이유로 파일이 없다고 보고하지 않는다. 미확인과 누락을 구분한다.
+
+[전역 디자인 지침 템플릿](../templates/global/CLAUDE.md)은 개인 kit의 `claude/CLAUDE.md` 배포 사본이다. 기존 `~/.claude/CLAUDE.md`가 있으면 필요한 절만 병합하고 전체를 덮어쓰지 않는다. 선택 정책 원본은 공유 `design-first-ui-briefing`이며 이 문서는 별도 정책을 만들지 않는다.
+
+`designer` adapter는 공통 `~/.agents/common-agents/designer.md`를 읽어야 한다. `~/.claude/agents/designer.md`의 symlink 대상과 `~/.claude/skills`의 공유 skill 접근을 확인한다. 같은 이름의 프로젝트 역할이 우선하므로 전역 역할의 증거와 구분한다. 기존 경로 교체 전에는 백업과 승인을 확인한다.
+
+새 Claude 실행에서 프로젝트 문서·공통 역할·스킬 본문을 실제로 읽는지 확인한다. 등록과 실제 실행을 구분하고, 인증 또는 권한 실패를 성공으로 간주하거나 모델을 자동 대체하지 않는다. 스킬명을 명시한 실행은 자동 선택 검증으로 보고하지 않는다. [Claude 공식 역할 범위](https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope)를 참고한다.
